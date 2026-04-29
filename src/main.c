@@ -48,6 +48,8 @@ int main(int argc, char *argv[]) {
                 return rc;
         }
 
+        fclose(in);
+        fclose(out);
         return 0;
 }
 
