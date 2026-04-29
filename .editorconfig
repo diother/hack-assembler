@@ -1,0 +1,13 @@
+# This is the top-most EditorConfig file
+root = true
+
+# All C files use 8-space soft tabs
+[*.c]
+indent_style = space
+indent_size = 8
+tab_width = 8
+
+# You can add headers too
+[*.h]
+indent_style = space
+indent_size = 8
