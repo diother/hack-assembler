@@ -1,3 +1,34 @@
+/**
+ * Assembler orchestration module.
+ *
+ * Coordinates the full two-pass assembly process:
+ *
+ *   1. First pass:
+ *      - parses input lines
+ *      - collects label definitions
+ *      - populates the symbol table
+ *
+ *   2. Second pass:
+ *      - translates A- and C-instructions into binary form
+ *      - resolves symbols using the symbol table
+ *      - allocates variable symbols as needed
+ *      - writes binary instructions to the output file
+ *
+ * This module acts as the high-level control layer of the assembler and
+ * delegates parsing, symbol management, and instruction encoding to their
+ * respective modules.
+ *
+ * This module does NOT:
+ *   - implement parsing logic
+ *   - manage symbol storage internals
+ *   - perform binary encoding directly
+ *
+ * Responsibilities are delegated to:
+ *   - parser module
+ *   - symbol table module
+ *   - code generation module
+ */
+
 #ifndef ASSEMBLER_H
 #define ASSEMBLER_H
 
