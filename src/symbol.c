@@ -3,27 +3,42 @@
 #include "symbol.h"
 #include "error.h"
 
-void init_symbol(SymbolTable *table, Error *err) {
+ErrorCode init_symbol(SymbolTable *table, Error *err) {
         table->size = 0;
 
-        add_symbol(table, "SP", 0, err);
-        add_symbol(table, "LCL", 1, err);
-        add_symbol(table, "ARG", 2, err);
-        add_symbol(table, "THIS", 3, err);
-        add_symbol(table, "THAT", 4, err);
+        ErrorCode rc = add_symbol(table, "SP", 0, err);
+        if (rc) return rc;
+        
+        rc = add_symbol(table, "LCL", 1, err);
+        if (rc) return rc;
+
+        rc = add_symbol(table, "ARG", 2, err);
+        if (rc) return rc;
+
+        rc = add_symbol(table, "THIS", 3, err);
+        if (rc) return rc;
+
+        rc = add_symbol(table, "THAT", 4, err);
+        if (rc) return rc;
 
         for (int i = 0; i < 16; i++) {
                 char r[4];
                 sprintf(r, "R%i", i);
-                add_symbol(table, r, i, err);
+                rc = add_symbol(table, r, i, err);
+                if (rc) return rc;
         }
 
-        add_symbol(table, "SCREEN", 16384, err);
-        add_symbol(table, "KBD", 24576, err);
+        rc = add_symbol(table, "SCREEN", 16384, err);
+        if (rc) return rc;
+
+        rc = add_symbol(table, "KBD", 24576, err);
+        if (rc) return rc;
+
+        return ERR_OK;
 }
 
 ErrorCode find_symbol(
-        SymbolTable *table, 
+        const SymbolTable *table, 
         const char *label, 
         int *address, 
         Error *err

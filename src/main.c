@@ -32,9 +32,13 @@ int main(int argc, char *argv[]) {
         error_clear(&err);
 
         SymbolTable table; 
-        init_symbol(&table, &err);
+        ErrorCode rc = init_symbol(&table, &err);
+        if (rc) {
+                error_print(&err);
+                return rc;
+        }
 
-        ErrorCode rc = first_pass(in, &table, &err);
+        rc = first_pass(in, &table, &err);
         if (rc) {
                 error_print(&err);
                 return rc;
