@@ -11,9 +11,9 @@
  * Collects label definitions and populates the symbol table.
  *
  * Parameters:
- *   in     - input file, must be opened for reading
- *   table  - initialized symbol table (modified in place)
- *   err    - error object (must not be NULL)
+ *   in    - input file, must be opened for reading
+ *   table - initialized symbol table (modified in place)
+ *   err   - error object (must not be NULL)
  *
  * Returns:
  *   ERR_OK on success, otherwise an error code.
@@ -39,10 +39,10 @@ ErrorCode first_pass(FILE *in, SymbolTable *table, Error *err);
  * symbols as needed.
  *
  * Parameters:
- *   in     - input file, opened for reading and positioned at the beginning
- *   out    - output file, opened for writing
- *   table  - symbol table populated with label definitions (modified in place)
- *   err    - error object (must not be NULL)
+ *   in    - input file, opened for reading and positioned at the beginning
+ *   out   - output file, opened for writing
+ *   table - symbol table populated with label definitions (modified in place)
+ *   err   - error object (must not be NULL)
  *
  * Returns:
  *   ERR_OK on success, otherwise an error code.

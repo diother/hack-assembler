@@ -8,7 +8,6 @@ void error_clear(Error *err) {
         err->line = -1;
 }
 
-
 void error_set(Error *err, ErrorCode code) {
         if (!err) return;
 
