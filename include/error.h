@@ -41,9 +41,13 @@ typedef enum {
  *
  * Stores both the error code and optional metadata (such as source line).
  *
+ * Fields:
+ *   code - error code
+ *   line - input file line number where error was detected
+ *
  * Notes:
- *   - 'line' is -1 when no line information is available.
- *   - This struct is not responsible for memory management.
+ *   - 'line' is -1 when no line information is available
+ *   - The buffer is owned by the caller
  */
 typedef struct {
         ErrorCode code;
