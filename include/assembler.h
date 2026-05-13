@@ -16,18 +16,16 @@
  *   err   - error object (must not be NULL)
  *
  * Returns:
- *   ERR_OK on success, otherwise an error code.
+ *   ERR_OK on success
+ *   ERR_SYNTAX for invalid instructions
+ *   ERR_LABEL_REDECLARED for duplicate label definitions
+ *   ERR_OUT_OF_MEMORY for out-of-memory symbol table
  *
  * Notes:
  *   - Does not rewind the file.
  *
  * Side Effects:
  *   - Inserts label symbols into 'table'
- * 
- * Errors:
- *   - ERR_SYNTAX for invalid instructions
- *   - ERR_LABEL_REDECLARED for duplicate label definitions
- *   - ERR_OUT_OF_MEMORY for out-of-memory symbol table
  */
 ErrorCode first_pass(FILE *in, SymbolTable *table, Error *err);
 
@@ -45,7 +43,10 @@ ErrorCode first_pass(FILE *in, SymbolTable *table, Error *err);
  *   err   - error object (must not be NULL)
  *
  * Returns:
- *   ERR_OK on success, otherwise an error code.
+ *   ERR_OK on success
+ *   ERR_SYNTAX for invalid instructions
+ *   ERR_SYMBOL_NOT_FOUND for unresolved symbols
+ *   ERR_OUT_OF_MEMORY for out-of-memory symbol table
  *
  * Side Effects:
  *   - Writes binary instructions to 'out'
@@ -54,11 +55,6 @@ ErrorCode first_pass(FILE *in, SymbolTable *table, Error *err);
  * Notes:
  *   - Does not rewind 'in' or 'out'
  *   - Relies on parser and code modules for instruction decoding and encoding
- *
- * Errors:
- *   - ERR_SYNTAX for invalid instructions
- *   - ERR_SYMBOL_NOT_FOUND for unresolved symbols
- *   - ERR_OUT_OF_MEMORY for out-of-memory symbol table
  */
 ErrorCode second_pass(FILE *in, FILE *out, SymbolTable *table, Error *err);
 

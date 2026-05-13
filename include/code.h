@@ -7,7 +7,6 @@
  * It does NOT:
  *   - parse input strings
  *   - resolve symbols
- *   - manage files
  *
  * It only encodes already-resolved instruction fields into binary form.
  */
@@ -69,16 +68,14 @@ void a_to_binary(int address, Buffer *buf);
  *   err  - error object for reporting failures
  *
  * Returns:
- *   ERR_OK on success, otherwise an error code.
+ *   ERR_OK on success
+ *   ERR_SYNTAX if any field is invalid or unrecognized
  *
  * Side Effects:
  *   - Writes binary instruction into buf->data
  *
  * Notes:
  *   - Output is a fixed-length binary string
- *
- * Errors:
- *   - ERR_SYNTAX if any field is invalid or unrecognized
  */
 ErrorCode c_to_binary(
         const char *dest, 
