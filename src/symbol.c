@@ -8,16 +8,12 @@ ErrorCode init_symbol(SymbolTable *table, Error *err) {
 
         ErrorCode rc = add_symbol(table, "SP", 0, err);
         if (rc) return rc;
-        
         rc = add_symbol(table, "LCL", 1, err);
         if (rc) return rc;
-
         rc = add_symbol(table, "ARG", 2, err);
         if (rc) return rc;
-
         rc = add_symbol(table, "THIS", 3, err);
         if (rc) return rc;
-
         rc = add_symbol(table, "THAT", 4, err);
         if (rc) return rc;
 
@@ -27,10 +23,8 @@ ErrorCode init_symbol(SymbolTable *table, Error *err) {
                 rc = add_symbol(table, r, i, err);
                 if (rc) return rc;
         }
-
         rc = add_symbol(table, "SCREEN", 16384, err);
         if (rc) return rc;
-
         rc = add_symbol(table, "KBD", 24576, err);
         if (rc) return rc;
 
