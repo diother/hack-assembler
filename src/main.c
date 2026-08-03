@@ -4,7 +4,7 @@
 #include "symbol.h"
 #include "error.h"
 
-static void set_output_name(char *in, const char *out);
+static void set_output_name(const char *in, char *out);
 
 int main(int argc, char *argv[]) {
         if (argc != 2) {
@@ -14,7 +14,7 @@ int main(int argc, char *argv[]) {
 
         char *input = argv[1];
         char output[256];
-        set_output_name(output, input);
+        set_output_name(input, output);
 
         FILE *in = fopen(input, "r");
         if (!in) {
@@ -57,7 +57,7 @@ int main(int argc, char *argv[]) {
         return 0;
 }
 
-static void set_output_name(char *out, const char *in) {
+static void set_output_name(const char *in, char *out) {
         strcpy(out, in);
 
         char *dot = strrchr(out, '.');
