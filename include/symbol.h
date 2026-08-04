@@ -81,7 +81,6 @@ ErrorCode init_symbol(SymbolTable *table, Error *err);
  *   table   - initialized symbol table
  *   label   - null-terminated symbol name to search for
  *   address - output pointer for resolved address (if found)
- *   err     - error object
  *
  * Returns:
  *   ERR_OK if symbol is found
@@ -97,8 +96,7 @@ ErrorCode init_symbol(SymbolTable *table, Error *err);
 ErrorCode find_symbol(
         const SymbolTable *table, 
         const char *label, 
-        int *address, 
-        Error *err
+        int *address
 );
 
 /**

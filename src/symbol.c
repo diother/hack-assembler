@@ -34,8 +34,7 @@ ErrorCode init_symbol(SymbolTable *table, Error *err) {
 ErrorCode find_symbol(
         const SymbolTable *table, 
         const char *label, 
-        int *address, 
-        Error *err
+        int *address
 ) {
         for (int i = 0; i < table->size; i++) {
                 if (strcmp(table->symbols[i].label, label) == 0) {
@@ -43,7 +42,6 @@ ErrorCode find_symbol(
                         return ERR_OK;
                 }
         }
-        error_set(err, ERR_SYMBOL_NOT_FOUND);
         return ERR_SYMBOL_NOT_FOUND;
 }
 

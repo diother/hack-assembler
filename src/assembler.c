@@ -98,7 +98,7 @@ static ErrorCode handle_label(
         Error *err
 ) {
         int address;
-        ErrorCode rc = find_symbol(table, pl->value, &address, err);
+        ErrorCode rc = find_symbol(table, pl->value, &address);
         if (rc == ERR_OK) {
                 error_set(err, ERR_LABEL_REDECLARED);
                 return ERR_LABEL_REDECLARED;
@@ -131,7 +131,7 @@ static ErrorCode handle_instruction(
                 if (rc) return rc;
         }
 
-        fprintf(out, "%s\n", buf_data);
+        fprintf(out, "%s\n", buf.data);
         return ERR_OK;
 }
 
@@ -150,7 +150,7 @@ static ErrorCode handle_a(
         } 
 
         int address;
-        ErrorCode rc = find_symbol(table, value, &address, err);
+        ErrorCode rc = find_symbol(table, value, &address);
         if (rc == ERR_OK) {
                 a_to_binary(address, buf);
                 return ERR_OK;
