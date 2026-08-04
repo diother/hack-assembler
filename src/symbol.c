@@ -42,7 +42,7 @@ ErrorCode find_symbol(
                         return ERR_OK;
                 }
         }
-        return ERR_SYMBOL_NOT_FOUND;
+        return ERR_NOT_FOUND;
 }
 
 ErrorCode add_symbol(

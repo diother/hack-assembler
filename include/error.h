@@ -26,11 +26,13 @@
 typedef enum {
         ERR_OK = 0,
 
+        ERR_NOT_FOUND,
+
         ERR_SYNTAX,
-        ERR_SYMBOL_NOT_FOUND,
         ERR_LABEL_REDECLARED,
 
         ERR_IO,
+        ERR_USAGE,
         ERR_OUT_OF_MEMORY,
 
         ERR_UNKNOWN

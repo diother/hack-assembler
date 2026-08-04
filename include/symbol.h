@@ -84,7 +84,7 @@ ErrorCode init_symbol(SymbolTable *table, Error *err);
  *
  * Returns:
  *   ERR_OK if symbol is found
- *   ERR_SYMBOL_NOT_FOUND if symbol does not exist
+ *   ERR_NOT_FOUND if symbol does not exist
  *
  * Side Effects:
  *   - Sets the symbol's address to *address

@@ -27,14 +27,8 @@ static const char *error_message(ErrorCode code) {
                 case ERR_SYNTAX:
                         return "Syntax error";
 
-                case ERR_SYMBOL_NOT_FOUND:
-                        return "Symbol not found";
-
                 case ERR_LABEL_REDECLARED:
                         return "Label redeclared";
-
-                case ERR_IO:
-                        return "I/O error";
 
                 case ERR_OUT_OF_MEMORY:
                         return "Out of memory";
