@@ -44,10 +44,10 @@ static void clean_line(char **line) {
         char *comment = strstr(*line, "//");
         if (comment) *comment = '\0';
 
-        while (isspace(**line)) (*line)++;
+        while (isspace((unsigned char)**line)) (*line)++;
 
         int i = strlen(*line) - 1;
-        while (i >= 0 && isspace((*line)[i])) i--;
+        while (i >= 0 && isspace((unsigned char)(*line)[i])) i--;
 
         (*line)[i + 1] = '\0';
 }
