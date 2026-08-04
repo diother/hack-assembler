@@ -75,9 +75,9 @@ static MapTable jump_table = {
         .size = ARRAY_SIZE(jump_data)
 };
 
-static ErrorCode dest_lookup(const char *dest, const char **bin, Error *err);
-static ErrorCode comp_lookup(const char *comp, const char **bin, Error *err);
-static ErrorCode jump_lookup(const char *jump, const char **bin, Error *err);
+static ErrorCode dest_lookup(const char *dest, const char **bin);
+static ErrorCode comp_lookup(const char *comp, const char **bin);
+static ErrorCode jump_lookup(const char *jump, const char **bin);
 
 void a_to_binary(int address, Buffer *buf) {
         buf->data[buf->size - 1] = '\0';
@@ -96,51 +96,56 @@ ErrorCode c_to_binary(
 ) {
         const char *comp_bin, *dest_bin, *jump_bin;
 
-        ErrorCode rc = comp_lookup(comp, &comp_bin, err);
-        if (rc) return rc;
+        ErrorCode rc = comp_lookup(comp, &comp_bin);
+        if (rc) {
+                error_set(err, ERR_SYNTAX);
+                return ERR_SYNTAX;
+        }
 
-        rc = dest_lookup(dest, &dest_bin, err);
-        if (rc) return rc;
+        rc = dest_lookup(dest, &dest_bin);
+        if (rc) {
+                error_set(err, ERR_SYNTAX);
+                return ERR_SYNTAX;
+        }
 
-        rc = jump_lookup(jump, &jump_bin, err);
-        if (rc) return rc;
+        rc = jump_lookup(jump, &jump_bin);
+        if (rc) {
+                error_set(err, ERR_SYNTAX);
+                return ERR_SYNTAX;
+        }
 
         sprintf(buf->data, "111%s%s%s", comp_bin, dest_bin, jump_bin);
         return ERR_OK;
 }
 
-static ErrorCode dest_lookup(const char *dest, const char **bin, Error *err) {
+static ErrorCode dest_lookup(const char *dest, const char **bin) {
         int a = 0, d = 0, m = 0;
         for (const char *p = dest; *p; p++) {
                 switch (*p) {
                         case 'A':
-                                if (a) goto error;
+                                if (a) return ERR_NOT_FOUND;
                                 a = 1;
                                 break;
                         case 'D':
-                                if (d) goto error;
+                                if (d) return ERR_NOT_FOUND;
                                 d = 1;
                                 break;
                         case 'M':
-                                if (m) goto error;
+                                if (m) return ERR_NOT_FOUND;
                                 m = 1;
                                 break;
                         default:
-                                goto error;
+                                return ERR_NOT_FOUND;
                 }
         }
         *bin = dest_data[(a << 2) | (d << 1) | m];
         return ERR_OK;
-error:
-        error_set(err, ERR_SYNTAX);
-        return ERR_SYNTAX;
 }
 
 static ErrorCode table_lookup(
         MapTable *table,
         const char *mnemonic,
-        const char **bin, 
-        Error *err
+        const char **bin
 ) {
         for (int i = 0; i < table->size; i++) {
                 if (strcmp(table->data[i].mnemonic, mnemonic) == 0) {
@@ -148,14 +153,13 @@ static ErrorCode table_lookup(
                         return ERR_OK;
                 }
         }
-        error_set(err, ERR_SYNTAX);
-        return ERR_SYNTAX;
+        return ERR_NOT_FOUND;
 }
 
-static ErrorCode comp_lookup(const char *comp, const char **bin, Error *err) {
-        return table_lookup(&comp_table, comp, bin, err);
+static ErrorCode comp_lookup(const char *comp, const char **bin) {
+        return table_lookup(&comp_table, comp, bin);
 }
 
-static ErrorCode jump_lookup(const char *jump, const char **bin, Error *err) {
-        return table_lookup(&jump_table, jump, bin, err);
+static ErrorCode jump_lookup(const char *jump, const char **bin) {
+        return table_lookup(&jump_table, jump, bin);
 }
