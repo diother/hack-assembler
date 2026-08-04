@@ -59,6 +59,11 @@ static ErrorCode extract_label(char **line, Error *err) {
                 return ERR_SYNTAX;
         }
         (*line)++;
+
+        if (*line == close) {
+                error_set(err, ERR_SYNTAX);
+                return ERR_SYNTAX;
+        }
         *close = '\0';
 
         return ERR_OK;
