@@ -11,6 +11,7 @@
 #define VAR_COUNTER_START 16
 #define INST_SIZE 16
 
+static int line_truncated(FILE *in, char *buf);
 static ErrorCode handle_label(
         ParsedLine *pl, 
         SymbolTable *table, 
@@ -42,6 +43,12 @@ ErrorCode first_pass(FILE *in, SymbolTable *table, Error *err) {
         while (fgets(buf, sizeof(buf), in)) {
                 line_nr++;
 
+                if (line_truncated(in, buf)) {
+                        error_set(err, ERR_SYNTAX);
+                        error_set_line(err, line_nr);
+                        return ERR_SYNTAX;
+                }
+
                 ParsedLine pl;
                 ErrorCode rc = parse_line(buf, &pl, err);
                 if (rc) {
@@ -71,7 +78,13 @@ ErrorCode second_pass(FILE *in, FILE *out, SymbolTable *table, Error *err) {
 
         while (fgets(buf, sizeof(buf), in)) {
                 line_nr++;
-                
+
+                if (line_truncated(in, buf)) {
+                        error_set(err, ERR_SYNTAX);
+                        error_set_line(err, line_nr);
+                        return ERR_SYNTAX;
+                }
+
                 ParsedLine pl;
                 ErrorCode rc = parse_line(buf, &pl, err);
                 if (rc) {
@@ -89,6 +102,13 @@ ErrorCode second_pass(FILE *in, FILE *out, SymbolTable *table, Error *err) {
                 }
         }
         return ERR_OK;
+}
+
+static int line_truncated(FILE *in, char *buf) {
+        if (strchr(buf, '\n') == NULL && !feof(in)) {
+                return 1;
+        }
+        return 0;
 }
 
 static ErrorCode handle_label(
