@@ -39,7 +39,6 @@ typedef enum {
 typedef struct {
         ErrorCode code;
         int line;
-        const char *token;
 } Error;
 
 void error_clear(Error *err);
