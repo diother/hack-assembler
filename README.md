@@ -1,11 +1,8 @@
 # hack-assembler
 
-A two-pass assembler for the Hack computer platform written in C.
+A two-pass assembler for the Hack computer platform from the Nand2Tetris course, written in C.
 
-Built as part of the Nand2Tetris curriculum with a focus on:
-- modular architecture
-- explicit error handling
-- incremental Makefile-based builds
+The assembler is intentionally structured around narrow module interfaces. The parser performs all syntactic validation and produces a typed intermediate representation (`ParsedLine`). Symbol resolution and code generation operate only on validated data, allowing each stage to focus on a single responsibility.
 
 ---
 
@@ -49,22 +46,56 @@ src/        implementations
 
 ## Architecture
 
-| Module | Responsibility |
-|---|---|
-| `parser` | instruction parsing |
-| `symbol` | symbol table |
-| `code` | binary generation |
-| `assembler` | two-pass orchestration |
-| `error` | error reporting |
+### Modules
+
+| Module      | Responsibility                    |
+| ----------- | --------------------------------- |
+| `parser`    | Parses assembly into `ParsedLine` |
+| `symbol`    | Symbol table management           |
+| `code`      | Machine code generation           |
+| `assembler` | Two-pass orchestration            |
+| `error`     | Error reporting                   |
+
+---
+
+### Control
+
+```
+Source (.asm)
+      │
+      ▼
+ parser
+      │
+      ▼
+ ParsedLine
+      │
+      ├──────────────┐
+      ▼              │
+ first pass          │
+(label collection)   │
+      │              │
+      ▼              │
+ symbol table ◄──────┘
+      │
+      ▼
+ second pass
+(resolve symbols)
+      │
+      ▼
+ code generator
+      │
+      ▼
+Hack machine code (.hack)
+```
 
 ---
 
 ## Features
 
 - Two-pass label resolution
-- Variable symbol handling
+- Automatic variable allocation,
+- Parser validates all syntax before code generation
 - Syntax error reporting with line numbers
-- Automatic dependency tracking via generated `.d` files
 
 ---
 

@@ -1,17 +1,16 @@
 /**
- * Assembly parser module.
+ * Assembly parser.
  *
- * Converts raw input lines into a structured intermediate representation
- * (ParsedLine) used by later compilation stages.
+ * Converts raw source lines into a typed intermediate representation.
  *
- * Responsibilities:
- *   - Remove whitespace and comments
- *   - Classify instruction type (A, C, label, or empty line)
- *   - Extract instruction fields into a structured form
+ * Contract:
+ *   - Each pass reparses the source as it is read.
+ *   - All returned ParsedLine objects are syntactically valid.
+ *   - Does not resolve symbols.
+ *   - Does not generate machine code.
  *
- * This module does NOT:
- *   - Resolve symbols
- *   - Generate binary
+ * String fields in ParsedLine borrow storage from the supplied input
+ * buffer and remain valid only until that buffer is modified.
  */
 
 #ifndef PARSER_H
@@ -19,14 +18,6 @@
 
 #include "error.h"
 
-/**
- * Classification of a single assembly instruction.
- *
- * INST_NONE   - empty line or comment (should be skipped)
- * INST_LABEL  - label declaration (e.g. (LOOP))
- * INST_A      - A-instruction (e.g. @value or @symbol)
- * INST_C      - C-instruction (dest=comp;jump)
- */
 typedef enum {
         INST_NONE,
         INST_LABEL,
@@ -34,58 +25,82 @@ typedef enum {
         INST_C
 } InstructionType;
 
-/**
- * Intermediate representation of a parsed assembly line.
- *
- * IMPORTANT:
- *   All string fields point into the original input buffer.
- *   No memory is allocated or copied.
- *
- * Lifetime:
- *   Valid only as long as the original input buffer remains unchanged.
- *
- * Fields:
- *   type  - instruction classification
- *   value - raw value (A-instruction or label name, if applicable)
- *   dest  - destination field (C-instruction only)
- *   comp  - computation field (C-instruction only)
- *   jump  - jump field (C-instruction only)
- */
+typedef enum {
+        VALUE_NONE,
+        VALUE_ADDRESS,
+        VALUE_SYMBOL
+} ValueType;
+
+typedef enum {
+        DEST_NONE,
+        DEST_M,
+        DEST_D,
+        DEST_DM,
+        DEST_A,
+        DEST_AM,
+        DEST_AD,
+        DEST_ADM
+} DestType;
+
+typedef enum {
+        COMP_0,
+        COMP_1,
+        COMP_NEG1,
+        COMP_D,
+        COMP_A,
+        COMP_M,
+        COMP_NOT_D,
+        COMP_NOT_A,
+        COMP_NOT_M,
+        COMP_NEG_D,
+        COMP_NEG_A,
+        COMP_NEG_M,
+        COMP_D_PLUS1,
+        COMP_A_PLUS1,
+        COMP_M_PLUS1,
+        COMP_D_MINUS1,
+        COMP_A_MINUS1,
+        COMP_M_MINUS1,
+        COMP_D_PLUS_A,
+        COMP_D_PLUS_M,
+        COMP_D_MINUS_A,
+        COMP_D_MINUS_M,
+        COMP_A_MINUS_D,
+        COMP_M_MINUS_D,
+        COMP_D_AND_A,
+        COMP_D_AND_M,
+        COMP_D_OR_A,
+        COMP_D_OR_M,
+        COMP_COUNT
+} CompType;
+
+typedef enum {
+        JUMP_NONE,
+        JUMP_JGT,
+        JUMP_JEQ,
+        JUMP_JGE,
+        JUMP_JLT,
+        JUMP_JNE,
+        JUMP_JLE,
+        JUMP_JMP,
+        JUMP_COUNT
+} JumpType;
+
 typedef struct {
-        InstructionType type;
-        const char *value;
-        const char *dest;
-        const char *comp;
-        const char *jump;
+        InstructionType inst_type;
+
+        ValueType value_type;
+
+        union {
+                int address;
+                const char *symbol;
+        } value;
+
+        DestType dest;
+        CompType comp;
+        JumpType jump;
 } ParsedLine;
 
-/**
- * Parses a single line of assembly code into a structured format.
- *
- * The input buffer is modified during parsing (whitespace/comments removed).
- *
- * Parameters:
- *   buf - mutable null-terminated input line (will be modified in-place)
- *   pl  - output parsed representation
- *   err - error object for reporting syntax errors
- *
- * Returns:
- *   ERR_OK on successful parsing
- *   ERR_SYNTAX if the line contains invalid syntax
- *
- * Output Rules:
- *   - For INST_NONE, no fields are populated
- *   - For INST_A, only 'value' is set
- *   - For INST_LABEL, only 'value' is set
- *   - For INST_C, dest/comp/jump are populated as available
- *
- * Side Effects:
- *   - Modifies input buffer (trims whitespace, inserts null terminators)
- *   - Populates ParsedLine with pointers into buf
- *
- * Lifetime Warning:
- *   - ParsedLine fields are invalid if 'buf' is freed or modified
- */
-ErrorCode parse_line(char *buf, ParsedLine *pl, Error *err);
+int parse_line(char *buf, ParsedLine *pl, Error *err);
 
 #endif

@@ -1,88 +1,22 @@
 /**
- * Instruction encoding module.
+ * Machine code generation.
  *
- * This module is responsible for translating parsed assembly instructions
- * into their binary string representation.
+ * Converts syntactically valid parsed instructions into Hack machine code.
  *
- * It does NOT:
- *   - parse input strings
- *   - resolve symbols
- *
- * It only encodes already-resolved instruction fields into binary form.
+ * Contract:
+ *   - Assumes ParsedLine has already been validated.
+ *   - Assumes symbolic references have been resolved.
+ *   - Produces binary output.
  */
 
 #ifndef CODE_H
 #define CODE_H
 
-#include "error.h" 
+#include "parser.h"
 
-/**
- * Simple fixed-size output buffer for binary encoding.
- *
- * Fields:
- *   data - pointer to writable character array
- *   size - total capacity of the buffer
- *
- * Notes:
- *   - The buffer is owned by the caller
- */
-typedef struct {
-        char *data;
-        int size;
-} Buffer;
+#define INST_SIZE 16
 
-/**
- * Encodes an A-instruction into binary representation.
- *
- * The instruction is defined by the address value.
- *
- * The result is written into the provided buffer.
- *
- * Parameters:
- *   address - non-negative integer memory address
- *   buf     - output buffer (must have size >= required encoding length)
- *
- * Side Effects:
- *   - Writes binary string into buf->data
- *
- * Notes:
- *   - Output is a fixed-length binary string
- */
-void a_to_binary(int address, Buffer *buf);
-
-/**
- * Encodes a C-instruction into its binary representation.
- *
- * The instruction is defined by its symbolic fields:
- *   dest = destination register(s)
- *   comp = computation
- *   jump = jump condition
- *
- * The result is written into the provided buffer.
- *
- * Parameters:
- *   dest - destination field (may be NULL or empty string)
- *   comp - computation field (required)
- *   jump - jump field (may be NULL or empty string)
- *   buf  - output buffer (must have sufficient capacity)
- *   err  - error object for reporting failures
- *
- * Returns:
- *   ERR_OK on success
- *   ERR_SYNTAX if any field is invalid or unrecognized
- *
- * Side Effects:
- *   - Writes binary instruction into buf->data
- *
- * Notes:
- *   - Output is a fixed-length binary string
- */
-ErrorCode c_to_binary(
-        const char *dest, 
-        const char *comp, 
-        const char *jump, 
-        Buffer *buf,
-        Error *err
-);
+void a_to_binary(int address, char *buf);
+void c_to_binary(DestType dest, CompType comp, JumpType jump, char *buf);
 
 #endif

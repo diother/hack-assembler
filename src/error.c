@@ -8,24 +8,46 @@ void error_clear(Error *err) {
         err->line = -1;
 }
 
-void error_set(Error *err, ErrorCode code) {
-        if (!err) return;
-
-        err->code = code;
-}
-void error_set_line(Error *err, int line) {
-        if (!err) return;
-
-        err->line = line;
-}
-
 static const char *error_message(ErrorCode code) {
         switch (code) {
-                case ERR_OK:
-                        return "No error";
+                case ERR_MISSING_CLOSING_PAREN:
+                        return "Missing closing parenthesis";
 
-                case ERR_SYNTAX:
-                        return "Syntax error";
+                case ERR_LABEL_TRAILING_CHARACTERS:
+                        return "Trailing characters after label declaration";
+
+                case ERR_EMPTY_LABEL:
+                        return "Empty label";
+
+                case ERR_EMPTY_A_VALUE:
+                        return "Missing A-instruction value";
+
+                case ERR_ADDRESS_OUT_OF_RANGE:
+                        return "Address out of range";
+
+                case ERR_MISSING_DEST:
+                        return "Missing destination";
+
+                case ERR_MISSING_JUMP:
+                        return "Missing jump mnemonic";
+
+                case ERR_INVALID_DEST:
+                        return "Invalid destination mnemonic";
+
+                case ERR_INVALID_COMP:
+                        return "Invalid computation mnemonic";
+
+                case ERR_INVALID_JUMP:
+                        return "Invalid jump mnemonic";
+
+                case ERR_SYMBOL_FIRST_CHAR:
+                        return "Invalid first character in symbol";
+
+                case ERR_SYMBOL_CHAR:
+                        return "Invalid character in symbol";
+
+                case ERR_LINE_TOO_LONG:
+                        return "Line exceeds maximum length";
 
                 case ERR_LABEL_REDECLARED:
                         return "Label redeclared";

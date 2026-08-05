@@ -1,62 +1,65 @@
 #include <string.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include "symbol.h"
 #include "error.h"
 
-ErrorCode init_symbol(SymbolTable *table, Error *err) {
+int init_symbol(SymbolTable *table, Error *err) {
         table->size = 0;
 
-        ErrorCode rc = add_symbol(table, "SP", 0, err);
-        if (rc) return rc;
-        rc = add_symbol(table, "LCL", 1, err);
-        if (rc) return rc;
-        rc = add_symbol(table, "ARG", 2, err);
-        if (rc) return rc;
-        rc = add_symbol(table, "THIS", 3, err);
-        if (rc) return rc;
-        rc = add_symbol(table, "THAT", 4, err);
-        if (rc) return rc;
+        if (add_symbol(table, "SP", 0, err))
+                return 1;
+
+        if (add_symbol(table, "LCL", 1, err))
+                return 1;
+
+        if (add_symbol(table, "ARG", 2, err))
+                return 1;
+
+        if (add_symbol(table, "THIS", 3, err))
+                return 1;
+
+        if (add_symbol(table, "THAT", 4, err))
+                return 1;
 
         for (int i = 0; i < 16; i++) {
                 char r[4];
                 sprintf(r, "R%i", i);
-                rc = add_symbol(table, r, i, err);
-                if (rc) return rc;
-        }
-        rc = add_symbol(table, "SCREEN", 16384, err);
-        if (rc) return rc;
-        rc = add_symbol(table, "KBD", 24576, err);
-        if (rc) return rc;
 
-        return ERR_OK;
+                if (add_symbol(table, r, i, err))
+                        return 1;
+        }
+
+        if (add_symbol(table, "SCREEN", 16384, err))
+                return 1;
+
+        if (add_symbol(table, "KBD", 24576, err))
+                return 1;
+
+        return 0;
 }
 
-ErrorCode find_symbol(
-        const SymbolTable *table, 
-        const char *label, 
-        int *address
-) {
+bool find_symbol(const SymbolTable *table, const char *label, int *address) {
         for (int i = 0; i < table->size; i++) {
                 if (strcmp(table->symbols[i].label, label) == 0) {
-                        *address = table->symbols[i].address;
-                        return ERR_OK;
+                        if (address != NULL)
+                                *address = table->symbols[i].address;
+
+                        return true;
                 }
         }
-        return ERR_NOT_FOUND;
+        
+        return false;
 }
 
-ErrorCode add_symbol(
-        SymbolTable *table, 
-        const char *label, 
-        int address, 
-        Error *err
-) {
+int add_symbol(SymbolTable *table, const char *label, int address, Error *err) {
         if (table->size >= SYMBOL_TABLE_SIZE) {
-                error_set(err, ERR_OUT_OF_MEMORY);
-                return ERR_OUT_OF_MEMORY;
+                err->code = ERR_OUT_OF_MEMORY;
+                return 1;
         }
+
         strcpy(table->symbols[table->size].label, label);
         table->symbols[table->size++].address = address;
-        return ERR_OK;
-}
 
+        return 0;
+}
