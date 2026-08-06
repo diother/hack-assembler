@@ -17,14 +17,12 @@
  *   - Delegates symbol management to the symbol resolver.
  *   - Delegates instruction encoding to the code generator.
  *   - Reports errors but does not perform diagnostics.
- *
- * This module defines the assembly workflow. It does not implement the
- * individual stages of the assembler.
  */
 
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include "assembler.h"
 #include "symbol_table.h"
 #include "symbol_resolution.h"
 #include "error.h"
