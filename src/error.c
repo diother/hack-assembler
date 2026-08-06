@@ -1,15 +1,43 @@
 #include <stdio.h>
 #include "error.h"
 
-void error_clear(Error *err) {
-        if (!err) return;
+void init_error(Error *err) 
+{
+        if (!err) 
+                return;
 
         err->code = ERR_OK;
         err->line = -1;
 }
 
-static const char *error_message(ErrorCode code) {
+int set_error(Error *err, ErrorCode code)
+{
+        if (err->code == ERR_OK)
+                err->code = code;
+
+        return 1;
+}
+
+int set_error_line(Error *err, int line)
+{
+        if (err->line == -1)
+                err->line = line;
+
+        return 1;
+}
+
+static const char *error_message(ErrorCode code) 
+{
         switch (code) {
+                case ERR_USAGE:
+                        return "Usage: ./bin/assembler input.asm";
+
+                case ERR_FILE_INPUT:
+                        return "Input file error";
+
+                case ERR_FILE_OUTPUT:
+                        return "Output file error";
+
                 case ERR_MISSING_CLOSING_PAREN:
                         return "Missing closing parenthesis";
 
@@ -60,14 +88,15 @@ static const char *error_message(ErrorCode code) {
         }
 }
 
-void error_print(const Error *err) {
-        if (!err || err->code == ERR_OK) return;
+void print_diagnostics(const Error *err) 
+{
+        if (!err || err->code == ERR_OK) 
+                return;
 
         printf("Error: %s", error_message(err->code));
 
-        if (err->line >= 0) {
+        if (err->line >= 0)
                 printf(" (line: %d)", err->line);
-        }
 
         printf("\n");
 }

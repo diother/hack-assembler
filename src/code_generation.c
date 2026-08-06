@@ -1,12 +1,16 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "code.h"
+#include "code_generation.h"
 #include "error.h"
 
-void a_to_binary(int address, char *buf) {
+void generate_A(ResolvedInstruction *ri, char *buf) 
+{
+        int address = ri->address;
+
         buf[0] = '0';
         buf[INST_SIZE] = '\0';
+
         for (int i = INST_SIZE - 1; i >= 0; i--) {
                 buf[i] = (address & 1) + '0';
                 address >>= 1;
@@ -21,7 +25,12 @@ static const char *const comp_bits[COMP_COUNT] = {
         "0000000", "1000000", "0010101", "1010101"
 };
 
-void c_to_binary(DestType dest, CompType comp, JumpType jump, char *buf) {
+void generate_C(ResolvedInstruction *ri, char *buf) 
+{
+        DestType dest = ri->c.dest;
+        CompType comp = ri->c.comp;
+        JumpType jump = ri->c.jump;
+
         memcpy(buf, "111", 3);
         memcpy(buf + 3, comp_bits[comp], 7);
 

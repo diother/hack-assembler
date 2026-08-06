@@ -1,7 +1,7 @@
 /**
  * Assembly parser.
  *
- * Converts raw source lines into a typed intermediate representation.
+ * Converts raw source lines into a ParsedLine intermediate representation.
  *
  * Contract:
  *   - Each pass reparses the source as it is read.
@@ -16,13 +16,15 @@
 #ifndef PARSER_H
 #define PARSER_H
 
+#include <stdbool.h>
+
 #include "error.h"
 
 typedef enum {
-        INST_NONE,
-        INST_LABEL,
-        INST_A,
-        INST_C
+        INSTRUCTION_NONE,
+        INSTRUCTION_LABEL,
+        INSTRUCTION_A,
+        INSTRUCTION_C
 } InstructionType;
 
 typedef enum {
@@ -87,7 +89,7 @@ typedef enum {
 } JumpType;
 
 typedef struct {
-        InstructionType inst_type;
+        InstructionType instruction_type;
 
         ValueType value_type;
 
@@ -101,6 +103,9 @@ typedef struct {
         JumpType jump;
 } ParsedLine;
 
-int parse_line(char *buf, ParsedLine *pl, Error *err);
+int parse_instruction(char *buf, ParsedLine *pl, Error *err);
+
+bool is_empty(const ParsedLine *pl);
+bool is_label(const ParsedLine *pl);
 
 #endif

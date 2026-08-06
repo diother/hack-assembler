@@ -11,8 +11,8 @@
  * No dynamic allocation is used.
  */
 
-#ifndef SYMBOL_H
-#define SYMBOL_H
+#ifndef SYMBOL_TABLE_H
+#define SYMBOL_TABLE_H
 
 #include <stdbool.h>
 #include "error.h"
@@ -29,8 +29,8 @@ typedef struct {
         int size;
 } SymbolTable;
 
-int init_symbol(SymbolTable *table, Error *err);
-bool find_symbol(const SymbolTable *table, const char *label, int *address);
-int add_symbol(SymbolTable *table, const char *label, int address, Error *err);
+int init_symbol_table(SymbolTable *tb, Error *err);
+bool symbol_found(const SymbolTable *tb, const char *label, int *address);
+int insert_symbol(SymbolTable *tb, const char *label, int address, Error *err);
 
 #endif

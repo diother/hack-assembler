@@ -18,6 +18,10 @@
 typedef enum {
         ERR_OK = 0,
 
+        ERR_USAGE,
+        ERR_FILE_INPUT,
+        ERR_FILE_OUTPUT,
+
         ERR_MISSING_CLOSING_PAREN,
         ERR_LABEL_TRAILING_CHARACTERS,
         ERR_EMPTY_LABEL,
@@ -41,7 +45,9 @@ typedef struct {
         int line;
 } Error;
 
-void error_clear(Error *err);
-void error_print(const Error *err);
+void init_error(Error *err);
+int set_error(Error *err, ErrorCode code);
+int set_error_line(Error *err, int line);
+void print_diagnostics(const Error *err);
 
 #endif

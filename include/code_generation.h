@@ -9,14 +9,15 @@
  *   - Produces binary output.
  */
 
-#ifndef CODE_H
-#define CODE_H
+#ifndef CODE_GENERATION_H
+#define CODE_GENERATION_H
 
+#include "symbol_resolution.h"
 #include "parser.h"
 
 #define INST_SIZE 16
 
-void a_to_binary(int address, char *buf);
-void c_to_binary(DestType dest, CompType comp, JumpType jump, char *buf);
+void generate_A(ResolvedInstruction *ri, char *buf); 
+void generate_C(ResolvedInstruction *ri, char *buf);
 
 #endif
