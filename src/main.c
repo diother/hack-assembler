@@ -68,9 +68,8 @@ static int collect_labels(FILE *in, SymbolTable *tb, Error *err)
                 if (parse_instruction(line, &pl, err))
                         return set_error_line(err, line_number);
 
-                if (is_empty(&pl)) {
+                if (is_empty(&pl))
                         continue;
-                }
 
                 if (is_label(&pl)) {
                         if (declare_label(&pl, tb, rom_address, err))
