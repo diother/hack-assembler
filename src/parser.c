@@ -184,7 +184,6 @@ static bool is_decimal_literal(const char *s)
         return true;
 }
 
-
 static int lookup_dest(const char *dest, DestType *out) 
 {
         bool a = false, d = false, m = false;
