@@ -23,17 +23,14 @@ int parse_instruction(char *line, ParsedLine *pl, Error *err)
 {
         normalize_line(&line);
 
-        if (*line == '\0') {
+        if (*line == '\0')
                 return parse_empty(pl);
-        }
 
-        if (*line == '(') {
+        if (*line == '(')
                 return parse_label(line, pl, err);
-        }
 
-        if (*line == '@') {
+        if (*line == '@')
                 return parse_A(line, pl, err);
-        }
 
         return parse_C(line, pl, err);
 }
