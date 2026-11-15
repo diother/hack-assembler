@@ -2,7 +2,7 @@
 
 A two-pass assembler for the Hack computer platform from the Nand2Tetris course, written in C.
 
-The assembler is organized as a sequence of small, focused stages. Each module performs a single transformation and communicates through well-defined intermediate representations. The parser performs all syntactic validation and produces a typed `ParsedLine`. Symbol resolution converts parsed instructions into fully resolved instructions, and the code generator emits Hack machine code from resolved data.
+The assembler is organized as a sequence of stages. Each module performs a single transformation and communicates through intermediate representations. The parser performs syntactic validation and produces a typed `ParsedLine`. Symbol resolution converts parsed instructions into resolved instructions, and the code generator emits Hack machine code from them.
 
 ---
 
